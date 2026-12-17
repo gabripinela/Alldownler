@@ -82,4 +82,4 @@ Descargá contenido propio, contenido que tengas permiso para guardar o para uso
 
 ## Licencia
 
-[MIT](LICENSE). yt-dlp y a-Shell tienen sus propias licencias de código abierto.
+Dominio público ([The Unlicense](LICENSE)): cualquiera puede copiarlo, cambiarlo, usarlo y distribuirlo, con o sin fines comerciales, sin pedir permiso ni nombrar a nadie. yt-dlp y a-Shell tienen sus propias licencias de código abierto.
