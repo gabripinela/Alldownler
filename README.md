@@ -2,6 +2,8 @@
 
 Atajo de iOS gratuito y de código abierto para descargar videos y GIF desde Instagram, X/Twitter, TikTok, YouTube, Reddit, Facebook y más de mil sitios, directo a la app Fotos del iPhone.
 
+**Instalación rápida:** instalá [a-Shell](https://apps.apple.com/app/a-shell/id1473805438), pegá en a-Shell las dos líneas de la [instalación](#1-a-shell-y-el-script-una-sola-vez) y agregá el atajo desde **[este enlace](https://www.icloud.com/shortcuts/1715a04df90840a38be9201bee7ae776)**.
+
 Sin suscripciones, sin cuentas y sin servidores: todo pasa en el teléfono.
 
 ## Cómo funciona
@@ -28,7 +30,9 @@ Sin suscripciones, sin cuentas y sin servidores: todo pasa en el teléfono.
 
 **Opción rápida:** abrí el enlace de iCloud y tocá "Agregar atajo".
 
-> Enlace de iCloud: _pendiente_
+> **[Instalar Alldownler](https://www.icloud.com/shortcuts/1715a04df90840a38be9201bee7ae776)**
+
+Si al usarlo iOS pide permisos (acceder a la carpeta de a-Shell, guardar en Fotos), aceptalos.
 
 **Opción manual:** creá un atajo llamado "Alldownler" con estas acciones, en este orden:
 
