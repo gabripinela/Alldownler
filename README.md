@@ -1,6 +1,6 @@
-# Atajo para descargar videos y GIF en iOS
+# Alldownler
 
-Atajo gratuito y de código abierto para descargar videos y GIF desde Instagram, X/Twitter, TikTok, YouTube, Reddit, Facebook y más de mil sitios, directo a la app Fotos del iPhone.
+Atajo de iOS gratuito y de código abierto para descargar videos y GIF desde Instagram, X/Twitter, TikTok, YouTube, Reddit, Facebook y más de mil sitios, directo a la app Fotos del iPhone.
 
 Sin suscripciones, sin cuentas y sin servidores: todo pasa en el teléfono.
 
@@ -34,7 +34,7 @@ Sin suscripciones, sin cuentas y sin servidores: todo pasa en el teléfono.
 
 > Enlace de iCloud: _pendiente_
 
-**Opción manual:** creá un atajo nuevo llamado "Descargar video" con estas acciones en orden:
+**Opción manual:** creá un atajo nuevo llamado "Alldownler" con estas acciones en orden:
 
 1. **Detalles del atajo:** activá "Mostrar en la hoja para compartir" y elegí que reciba URL y texto.
 2. **Obtener URL de la entrada**, a partir de "Entrada del atajo".
@@ -63,7 +63,7 @@ Si el enlace ya termina en `.gif`, no hace falta a-Shell: alcanza con "Obtener c
 
 ## Uso
 
-En cualquier app: **Compartir → Descargar video → Video o GIF**. El archivo queda en Fotos.
+En cualquier app: **Compartir → Alldownler → Video o GIF**. El archivo queda en Fotos.
 
 ## Si algo deja de funcionar
 
