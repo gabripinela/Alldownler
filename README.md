@@ -7,9 +7,9 @@ Sin suscripciones, sin cuentas y sin servidores: todo pasa en el teléfono.
 ## Cómo funciona
 
 1. Compartís una publicación desde cualquier app y elegís **Alldownler**.
-2. El atajo copia el enlace al portapapeles y abre [a-Shell](https://github.com/holzschu/a-shell), una terminal gratuita y de código abierto para iOS, con el enlace `ashell:sh ~/Documents/alldownler.sh`.
-3. El script [`alldownler.sh`](alldownler.sh) lee el enlace con `pbpaste` y lo descarga con [yt-dlp](https://github.com/yt-dlp/yt-dlp). Al terminar vuelve solo a Atajos.
-4. El atajo toma el archivo y lo guarda en Fotos, como video o como GIF.
+2. El atajo le pasa el enlace a [a-Shell](https://github.com/holzschu/a-shell), una terminal gratuita y de código abierto para iOS, con su acción **Ejecutar comando**, que corre **en segundo plano**: no cambia de app.
+3. El script [`alldownler.sh`](alldownler.sh) descarga el video con [yt-dlp](https://github.com/yt-dlp/yt-dlp).
+4. El atajo toma el archivo y lo guarda en Fotos, como video o como GIF. Todo sin salir de la app en la que estabas.
 
 ## Instalación
 
@@ -22,7 +22,7 @@ Sin suscripciones, sin cuentas y sin servidores: todo pasa en el teléfono.
    curl -L -o ~/Documents/alldownler.sh https://raw.githubusercontent.com/gabripinela/alldownler/main/alldownler.sh
    ```
 
-yt-dlp se instala solo la primera vez que usás el atajo; esa primera descarga tarda un poco más.
+3. Instalá yt-dlp: escribí `pip install yt-dlp` y tocá Intro.
 
 ### 2. El atajo
 
@@ -34,22 +34,36 @@ yt-dlp se instala solo la primera vez que usás el atajo; esa primera descarga t
 
 1. **Detalles del atajo** (botón ⓘ): activá "Mostrar en la hoja de compartir". En el bloque "Recibir … de Hoja de compartir", dejá **URL** y **Texto**, y en "Si no hay entrada" elegí **Obtener portapapeles**.
 2. **Obtener direcciones URL de** *Entrada del atajo*.
-3. **Copiar** *Direcciones URL* **al portapapeles**.
-4. **Texto:** `sh ~/Documents/alldownler.sh`
-5. **Codificar URL** *Texto*.
-6. **Abrir** `ashell:` seguido de la variable *Texto codificado de URL* (sin espacios).
-7. **Esperar a regresar.**
-8. **Obtener archivo de la carpeta:** carpeta *En mi iPhone → a-Shell → descargas*, ruta `descarga.mp4`, con "Error si no se encuentra" activado. La primera vez iOS pide permiso para esa carpeta.
-9. **Seleccionar del menú** "¿Cómo lo guardo?" con dos opciones:
+3. **Texto:** `sh ~/Documents/alldownler.sh "` + la variable *Direcciones URL* + `"` (la variable entre comillas, sin espacios).
+4. **Ejecutar comando** (acción de a-Shell) con *Texto*:
+   - "¿Abrir la app para ejecutar los comandos?": la opción que **no** abre la app.
+   - "Continuar en caso de error": desactivado.
+   - "Mostrar al ejecutar": desactivado.
+5. **Obtener archivo de la carpeta:** carpeta *En mi iPhone → a-Shell → descargas*, ruta `descarga.mp4`, con "Error si no se encuentra" activado. La primera vez iOS pide permiso para esa carpeta.
+6. **Seleccionar del menú** "¿Cómo lo guardo?" con dos opciones:
    - **Video:** Guardar *Archivo* en Recientes.
    - **GIF:** Crear GIF a partir de *Archivo* y después Guardar *GIF* en Recientes.
 
-Las variables *Archivo* tienen que apuntar a la acción 8 (en azul firme); si quedan apagadas, el atajo no guarda nada.
+Las variables *Archivo* tienen que apuntar a la acción 5 (en azul firme); si quedan apagadas, el atajo no guarda nada.
+
+Si la acción **Ejecutar comando** no aparece en Atajos, abrí a-Shell una vez, cerrá Atajos del todo y volvé a buscarla como "Ejecutar" o "Execute". Si sigue sin aparecer, usá el modo alternativo de más abajo.
+
+### Modo alternativo (con salto de app)
+
+Para cuando la acción Ejecutar comando no está disponible. a-Shell se abre, descarga y vuelve sola a Atajos. Cambian las acciones 3 y 4:
+
+- **Copiar** *Direcciones URL* **al portapapeles**.
+- **Texto:** `sh ~/Documents/alldownler.sh` (sin enlace: el script lo lee del portapapeles).
+- **Codificar URL** *Texto*.
+- **Abrir** `ashell:` seguido de la variable *Texto codificado de URL* (sin espacios).
+- **Esperar a regresar.**
+
+Las acciones 5 y 6 quedan igual.
 
 ### Por qué está armado así
 
-- **El enlace no viaja dentro de `ashell:`:** si el enlace del video va dentro del comando, Atajos lo detecta y lo abre en Safari en lugar de abrir a-Shell. Por eso pasa por el portapapeles.
-- **Un script en vez de un comando largo:** por enlace, a-Shell ejecuta un solo comando y no encadena con `;` ni `&&`. El script tiene un comando por línea.
+- **Segundo plano:** la acción Ejecutar comando corre yt-dlp sin abrir a-Shell. En ese modo a-Shell no puede leer el portapapeles, por eso el enlace llega como argumento del script.
+- **Modo alternativo:** el enlace `ashell:` siempre abre la app. El enlace del video no puede ir dentro del comando, porque Atajos lo detecta y lo abre en Safari; por eso pasa por el portapapeles. Además, por enlace a-Shell ejecuta un solo comando y no encadena con `;` ni `&&`, por eso los pasos están en un script.
 - **Nombre fijo `descarga.mp4`:** el atajo siempre busca el mismo archivo. Cada descarga borra la anterior; la copia que queda es la de Fotos.
 
 ### Qué hace el script
@@ -59,9 +73,9 @@ Las variables *Archivo* tienen que apuntar a la acción 8 (en azul firme); si qu
 | `mkdir -p ~/Documents/descargas` | Crea la carpeta de descargas si no existe. |
 | `rm -f .../descarga.mp4` | Borra la descarga anterior. |
 | `pip install -q ... yt-dlp` | Instala yt-dlp si falta; si ya está, no hace nada. |
-| `pbpaste > .../enlace.txt` | Guarda el enlace copiado en un archivo. |
+| `if [ -n "$1" ] ...` | Guarda el enlace recibido o, si no recibió ninguno, el del portapapeles. |
 | `yt-dlp ... -a .../enlace.txt` | Descarga en H.264 hasta 1080p, en MP4, que Fotos acepta sin problemas. |
-| `open shortcuts://` | Vuelve a Atajos. |
+| `if [ -z "$1" ]; then open shortcuts://; fi` | Solo en el modo alternativo: vuelve a Atajos. |
 
 ## Uso
 
