@@ -16,17 +16,9 @@ Sin suscripciones, sin cuentas y sin servidores: todo pasa en el teléfono.
 ### 1. Herramientas (una sola vez)
 
 1. Instalá **a-Shell** desde el App Store (la versión completa, no "a-Shell mini").
-2. Abrila y escribí:
+2. Listo. La primera vez que uses el atajo, instala yt-dlp solo; esa primera descarga tarda un poco más.
 
-   ```
-   pip install yt-dlp
-   ```
-
-3. Comprobá que quedó instalado:
-
-   ```
-   yt-dlp --version
-   ```
+   Si preferís instalarlo antes, abrí a-Shell y escribí `pip install yt-dlp`.
 
 ### 2. El atajo
 
@@ -51,6 +43,7 @@ Sin suscripciones, sin cuentas y sin servidores: todo pasa en el teléfono.
 |---|---|
 | `mkdir -p ~/Documents/descargas && cd ...` | Usa una carpeta propia dentro de a-Shell. |
 | `rm -f *` | Borra la descarga anterior para no mezclar archivos. |
+| `pip install -q yt-dlp` | Instala yt-dlp si falta; si ya está, no hace nada. |
 | `--no-playlist` | Baja solo el video del enlace, no la lista entera. |
 | `-S "vcodec:h264,res:1080,acodec:m4a"` | Prefiere H.264 hasta 1080p, que Fotos acepta sin problemas. |
 | `--merge-output-format mp4` | Une video y audio en un MP4. |
