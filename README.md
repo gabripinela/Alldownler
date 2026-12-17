@@ -82,4 +82,6 @@ Descargá contenido propio, contenido que tengas permiso para guardar o para uso
 
 ## Licencia
 
-Dominio público ([The Unlicense](LICENSE)): cualquiera puede copiarlo, cambiarlo, usarlo y distribuirlo, con o sin fines comerciales, sin pedir permiso ni nombrar a nadie. yt-dlp y a-Shell tienen sus propias licencias de código abierto.
+Creado por [gabripinela](https://github.com/gabripinela).
+
+[MIT](LICENSE): es gratis y cualquiera puede usarlo, copiarlo, cambiarlo y compartirlo, siempre que mantenga el aviso de autoría. yt-dlp y a-Shell tienen sus propias licencias de código abierto.
