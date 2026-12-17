@@ -1,1 +1,0 @@
-mkdir -p ~/Documents/descargas && cd ~/Documents/descargas && rm -f * ; pip install -q yt-dlp ; yt-dlp --no-playlist -S "vcodec:h264,res:1080,acodec:m4a" --merge-output-format mp4 -o "descarga.%(ext)s" "URL" ; open shortcuts://
